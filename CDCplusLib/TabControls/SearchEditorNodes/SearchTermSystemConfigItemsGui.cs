@@ -16,6 +16,7 @@ using System.Xml;
 using C4ObjectApi.Repository;
 using C4ServerConnector.Assets;
 using CDCplusLib.Common;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls.SearchEditorNodes
 {
@@ -63,6 +64,8 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
         }
 
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public SearchEditor.Operators Operator
         {
             get
@@ -126,8 +129,14 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Negation { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string VariableName { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AnyValue { get; set; }
 
         private void LbConfigValues_SelectedIndexChanged(object sender, EventArgs e)

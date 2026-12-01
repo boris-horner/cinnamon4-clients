@@ -17,6 +17,7 @@ using C4ObjectApi.Interfaces;
 using C4ObjectApi.Repository;
 using C4GeneralGui.GuiElements;
 using CDCplusLib.EventData;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -40,7 +41,11 @@ namespace CDCplusLib.Common.GUI
         public NodesModifiedEventHandler NodesModified;
         public KeyPressedEventHandler KeyPressedEvent;
         public RefreshRequestEventHandler RefreshRequest;
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool EventsActive { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<long, IRepositoryNode> ControlSelection
         {
             get

@@ -19,6 +19,7 @@ using C4ObjectApi.Repository;
 using C4ServerConnector.Assets;
 using System.Text;
 using CDCplusLib.EventData;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls
 {
@@ -54,6 +55,8 @@ namespace CDCplusLib.TabControls
                 return false;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<long, IRepositoryNode> Selection
         {
             get

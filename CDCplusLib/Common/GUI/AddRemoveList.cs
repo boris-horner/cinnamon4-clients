@@ -11,6 +11,8 @@
 // WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the 
 // License for the specific language governing permissions and limitations under 
 // the License.
+using System.ComponentModel;
+
 namespace CDCplusLib.Common.GUI
 {
     public partial class AddRemoveList : UserControl
@@ -27,6 +29,8 @@ namespace CDCplusLib.Common.GUI
             NotAssigned = notAssignedItems;
             Assigned = assignedItems;
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList<object> Assigned
         {
             get
@@ -44,6 +48,8 @@ namespace CDCplusLib.Common.GUI
                 ActivateControls();
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList<object> NotAssigned
         {
             get

@@ -14,6 +14,7 @@
 using CDCplusLib.Interfaces;
 using CDCplusLib.DataModel;
 using C4ObjectApi.Repository;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common
 {
@@ -60,6 +61,8 @@ namespace CDCplusLib.Common
             lblColumnWidthPreview.Text = Properties.Resources.lblColumnWidthPreview;
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public RldColumnConfiguration ColumnConfiguration
         {
             get

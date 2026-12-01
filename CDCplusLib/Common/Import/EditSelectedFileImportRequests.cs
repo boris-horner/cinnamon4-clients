@@ -16,6 +16,7 @@ using System.Xml;
 using C4ObjectApi.Repository;
 using C4ServerConnector.Assets;
 using CDCplusLib.Properties;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.Import
 {
@@ -85,6 +86,8 @@ namespace CDCplusLib.Common.Import
             ActivateControls();
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4ObjectType ObjectType
         {
             get
@@ -99,6 +102,8 @@ namespace CDCplusLib.Common.Import
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4Format Format
         {
             get
@@ -113,6 +118,8 @@ namespace CDCplusLib.Common.Import
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4Language Language
         {
             get
@@ -126,7 +133,12 @@ namespace CDCplusLib.Common.Import
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4LifecycleState LifecycleState { get; set; }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string ObjectName
         {
             get
@@ -140,6 +152,8 @@ namespace CDCplusLib.Common.Import
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string TargetPath
         {
             get

@@ -15,6 +15,7 @@ using CDCplusLib.Interfaces;
 using System.Xml;
 using C4ObjectApi.Repository;
 using CDCplusLib.Common;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls.SearchEditorNodes
 {
@@ -71,6 +72,8 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
             VariableName = termEl == null ? null : (termEl.HasAttribute("variable_name") ? termEl.GetAttribute("variable_name") : null);
             Value = termEl == null ? "" : termEl.GetAttribute("value");
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public SearchEditor.Operators Operator
         {
             get
@@ -85,8 +88,14 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
 
         public List<SearchEditor.Operators> ValidOperators { get; }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Negation { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string VariableName { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AnyValue { get; set; }
         public void AppendToQuery(XmlElement parentClauseEl)
         {

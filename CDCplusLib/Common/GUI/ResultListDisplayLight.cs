@@ -15,6 +15,7 @@ using CDCplusLib.Interfaces;
 using C4ObjectApi.Repository;
 using C4ServerConnector;
 using C4ServerConnector.Assets;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -23,6 +24,8 @@ namespace CDCplusLib.Common.GUI
 
         private Dictionary<long, IC4Node> _nl;
         private ListViewSort _lvwSort;
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool EventsActive { get; set; }
         private Dictionary<string, int> _columnDefinitions;
         private Dictionary<string, string> _knownStandardFields;
@@ -97,6 +100,8 @@ namespace CDCplusLib.Common.GUI
         }
 
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<long, IC4Node> NodeList
         {
             get

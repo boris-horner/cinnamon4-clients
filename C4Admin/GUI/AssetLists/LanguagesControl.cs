@@ -6,6 +6,7 @@ using C4ServerConnector;
 using C4GeneralGui.GuiElements;
 using System.Xml;
 using CDCplusLib.Common;
+using System.ComponentModel;
 
 namespace C4Admin.GUI.AssetLists
 {
@@ -13,6 +14,8 @@ namespace C4Admin.GUI.AssetLists
     {
         private ListViewSort _lvwSort;
         private C4Session _s;
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool UiLanguageMode { get; set; }
         public LanguagesControl()
         {

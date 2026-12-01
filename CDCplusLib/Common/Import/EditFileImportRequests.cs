@@ -17,6 +17,7 @@ using C4ServerConnector.Assets;
 using CDCplusLib.Interfaces;
 using System.Diagnostics;
 using System.Xml;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.Import
 {
@@ -48,6 +49,8 @@ namespace CDCplusLib.Common.Import
             cmdReload.Text = Properties.Resources.lblReload;
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<string, FileImportRequest> FIRs 
         { 
             get

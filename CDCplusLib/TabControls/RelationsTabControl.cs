@@ -25,6 +25,7 @@ using C4ServerConnector.Assets;
 using C4GeneralGui.GuiElements;
 using CDCplusLib.Properties;
 using CDCplusLib.EventData;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls
 {
@@ -44,6 +45,8 @@ namespace CDCplusLib.TabControls
         private Dictionary<long, C4Relation> _childRels;
         private Dictionary<long, C4Relation> _parentRels;
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ISynchronizeInvoke EventSyncInvoke { get; set; }
         public event SessionWindowRequestEventHandler SessionWindowRequest;
         public event ListSelectionChangedEventHandler ListSelectionChanged;
@@ -71,6 +74,8 @@ namespace CDCplusLib.TabControls
             SetControlsEnabledState(false);
         }
         public bool HasSelection { get { return false; } }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<long, IRepositoryNode> Selection { get { return null; } set { } }
         public bool AutoRefresh { get { return true; } }
         public bool ListContext { get { return true; } }

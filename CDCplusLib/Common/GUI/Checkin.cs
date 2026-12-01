@@ -13,6 +13,7 @@
 // the License.
 using C4ObjectApi.Repository;
 using C4ServerConnector.Assets;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -147,6 +148,8 @@ namespace CDCplusLib.Common.GUI
                 Environment.CurrentDirectory = Path.GetDirectoryName(ofd.FileName);
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool CheckinFromCheckedOutFile
         {
             get
@@ -158,6 +161,8 @@ namespace CDCplusLib.Common.GUI
                 optCheckinFromCheckoutPath.Checked = value;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string CheckinFile
         {
             get
@@ -169,6 +174,8 @@ namespace CDCplusLib.Common.GUI
                 txtCheckinFile.Text = value;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4Format Format
         {
             get
@@ -180,6 +187,8 @@ namespace CDCplusLib.Common.GUI
                 cboFormat.SelectedItem = value;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool NewVersion
         {
             get

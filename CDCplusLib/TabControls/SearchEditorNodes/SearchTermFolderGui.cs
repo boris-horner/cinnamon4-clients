@@ -17,6 +17,7 @@ using CDCplusLib.DataModel;
 using CDCplusLib.Common.GUI;
 using C4ObjectApi.Repository;
 using CDCplusLib.Common;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls.SearchEditorNodes
 {
@@ -37,7 +38,11 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
             cboOperator.Items.Add(new SimpleDisplayItem("string_starts_with", Properties.Resources.lblStartsWith));
             cboOperator.SelectedIndex = 0;
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string FieldName { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string FieldDisplayName { get; set; }
         public string Value
         {
@@ -76,6 +81,8 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
                     case "string_starts_with": Operator = SearchEditor.Operators.StartsWith; break;
                 }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public SearchEditor.Operators Operator
         {
             get
@@ -101,8 +108,14 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
 
         public List<SearchEditor.Operators> ValidOperators { get; }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Negation { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string VariableName { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AnyValue { get; set; }
 
         private void VtxtPath_TextChanged(object sender, EventArgs e)

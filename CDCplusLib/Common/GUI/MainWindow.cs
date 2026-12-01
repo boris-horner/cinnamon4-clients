@@ -19,7 +19,7 @@ using C4ObjectApi.Interfaces;
 using C4ObjectApi.Repository;
 using C4GeneralGui.GuiElements;
 using CDCplusLib.EventData;
-//using System.ServiceModel.Channels;
+using System.ComponentModel;
 using static System.ComponentModel.Design.ObjectSelectorEditor;
 using static CDCplusLib.Common.GUI.SessionTree;
 using System.Diagnostics;
@@ -37,6 +37,8 @@ namespace CDCplusLib.Common.GUI
         private QuickSearch _quickSearch;
         //private bool _treeSelectEventsActive;
         //private SessionTree stSession;
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool EventsActive { get; set; }
 
         public string Guid
@@ -48,6 +50,8 @@ namespace CDCplusLib.Common.GUI
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ContextFunctionsContainer ContextFunctions { get; set; }
         public string WindowTitle
         {

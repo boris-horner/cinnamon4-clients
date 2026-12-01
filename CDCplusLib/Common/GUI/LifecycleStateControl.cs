@@ -14,6 +14,7 @@
 using CDCplusLib.Interfaces;
 using C4ObjectApi.Repository;
 using C4ServerConnector.Assets;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -106,6 +107,8 @@ namespace CDCplusLib.Common.GUI
             optNoLifecycle.Text = Properties.Resources.lblNoLifecycle;
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4LifecycleState SelectedLifecycleState
         {
             get

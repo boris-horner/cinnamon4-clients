@@ -15,6 +15,7 @@ using System;
 using System.Windows.Forms;
 using C4ObjectApi.Repository;
 using CDCplusLib.Interfaces;
+using System.ComponentModel;
 
 namespace CDCplus.Controls
 {
@@ -37,6 +38,8 @@ namespace CDCplus.Controls
             pbDesktop.Visible = !admin;
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Path
         {
             get { return lblPath.Text; }
@@ -46,6 +49,8 @@ namespace CDCplus.Controls
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ISessionWindow SessionWindow { get; private set; }
 
 

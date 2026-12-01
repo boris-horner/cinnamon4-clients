@@ -18,6 +18,7 @@ using CDCplusLib.Common;
 using C4ObjectApi.Interfaces;
 using C4ObjectApi.Repository;
 using CDCplusLib.EventData;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls
 {
@@ -66,6 +67,8 @@ namespace CDCplusLib.TabControls
         }
 
         public bool HasSelection { get { return true; } }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<long, IRepositoryNode> Selection 
         { 
             get 

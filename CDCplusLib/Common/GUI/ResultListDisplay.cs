@@ -21,6 +21,7 @@ using C4ObjectApi.Repository;
 using C4GeneralGui.GuiElements;
 using System.Diagnostics;
 using CDCplusLib.EventData;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -35,6 +36,8 @@ namespace CDCplusLib.Common.GUI
         private bool _useTimer = true;
         private View _view;
         private System.Windows.Forms.Timer selectionChangedTimer; 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool EventsActive { get; set; }
 
         private CmnSession _s;
@@ -55,6 +58,8 @@ namespace CDCplusLib.Common.GUI
             EventsActive = false;
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IGenericControl.ContextType ControlContextType { get; set; }
 
         public void Init(CmnSession s, XmlElement customConfigEl, XmlElement rldConfigEl, INodeDataProvider ndp)
@@ -213,6 +218,8 @@ namespace CDCplusLib.Common.GUI
             RefreshRequest?.Invoke(wsd);
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public View View
         {
             get { return _view; }
@@ -223,6 +230,8 @@ namespace CDCplusLib.Common.GUI
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public CmnNodeList NodeList
         {
             get { return _nl; }
@@ -337,6 +346,8 @@ namespace CDCplusLib.Common.GUI
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<long, IRepositoryNode> Selection
         {
             get

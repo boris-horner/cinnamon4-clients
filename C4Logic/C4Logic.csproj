@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
+	  <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+	  <ImplicitUsings>enable</ImplicitUsings>
 	  <BaseOutputPath>$(SolutionDir)$(SolutionName)\bin\</BaseOutputPath>
 	  <Nullable>enable</Nullable>
 	  <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>

@@ -15,6 +15,7 @@ using System.Xml;
 using C4ObjectApi.Operations.Import;
 using C4ObjectApi.Repository;
 using C4ServerConnector.Assets;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -93,6 +94,8 @@ namespace CDCplusLib.Common.GUI
             }
             return result;
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4ObjectType ObjectType
         {
             get
@@ -105,6 +108,8 @@ namespace CDCplusLib.Common.GUI
                 cboObjectType.Enabled = false;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public C4Language Language
         {
             get
@@ -116,6 +121,8 @@ namespace CDCplusLib.Common.GUI
                 cboLanguage.Text = value.ToString();
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string ObjectName
         {
             get

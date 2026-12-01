@@ -22,6 +22,7 @@ using CDCplusLib.Properties;
 using CDCplusLib.Common.GUI;
 using CDCplusLib.DataModel;
 using CDCplusLib.EventData;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls
 {
@@ -58,6 +59,8 @@ namespace CDCplusLib.TabControls
 				return false;
 			}
 		}
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 		public Dictionary<long, IRepositoryNode> Selection
 		{
 			get

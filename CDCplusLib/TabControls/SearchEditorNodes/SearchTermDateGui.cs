@@ -16,6 +16,7 @@ using CDCplusLib.DataModel;
 using System.Xml;
 using C4ObjectApi.Repository;
 using CDCplusLib.Common;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls.SearchEditorNodes
 {
@@ -88,6 +89,8 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
                     case "is_equal_or_greater": Operator = SearchEditor.Operators.GreaterOrEqual; break;
                 }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public SearchEditor.Operators Operator
         {
             get
@@ -119,8 +122,14 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
 
         public List<SearchEditor.Operators> ValidOperators { get; }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Negation { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string VariableName { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AnyValue { get; set; }
 
         private void DtpDate_ValueChanged(object sender, EventArgs e)

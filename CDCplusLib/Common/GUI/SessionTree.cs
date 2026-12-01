@@ -19,7 +19,8 @@ using C4ObjectApi.Interfaces;
 using C4ObjectApi.Repository;
 using C4GeneralGui.GuiElements;
 using CDCplusLib.EventData;
-using Windows.Media.Playback;
+using System.ComponentModel;
+//using Windows.Media.Playback;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -51,7 +52,12 @@ namespace CDCplusLib.Common.GUI
             EventsActive = false;
             //_selectEventActive = true;
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool EventsActive { get; set; }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public TreeNode SelectedNode
         {
             get { return tvwSession.SelectedNode; }

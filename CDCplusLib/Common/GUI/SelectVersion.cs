@@ -13,6 +13,7 @@
 // the License.
 using System.Collections;
 using C4ObjectApi.Repository;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -68,6 +69,8 @@ namespace CDCplusLib.Common.GUI
             Close();
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public CmnObject SelectedVersion
         {
             get
@@ -86,6 +89,8 @@ namespace CDCplusLib.Common.GUI
                 lvwVersion.Items[value.Version].Selected = true;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool FixedVersion
         {
             get

@@ -12,6 +12,7 @@
 // License for the specific language governing permissions and limitations under 
 // the License.
 using C4ObjectApi.Repository;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -42,6 +43,8 @@ namespace CDCplusLib.Common.GUI
             DialogResult = DialogResult.Cancel;
             Close();
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool FixedVersion
         {
             get

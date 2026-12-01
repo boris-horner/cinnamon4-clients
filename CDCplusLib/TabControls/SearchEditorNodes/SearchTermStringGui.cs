@@ -16,6 +16,7 @@ using CDCplusLib.DataModel;
 using System.Xml;
 using C4ObjectApi.Repository;
 using CDCplusLib.Common;
+using System.ComponentModel;
 
 namespace CDCplusLib.TabControls.SearchEditorNodes
 {
@@ -77,6 +78,8 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
                 }
             _caseSensitive=(termDefEl.SelectSingleNode("custom[case_sensitive='true']")!=null);
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public SearchEditor.Operators Operator
         {
             get
@@ -104,8 +107,14 @@ namespace CDCplusLib.TabControls.SearchEditorNodes
 
         public List<SearchEditor.Operators> ValidOperators { get; }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Negation { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string VariableName { get; set; }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AnyValue { get; set; }
 
         private void VtxtString_TextChanged(object sender, EventArgs e)

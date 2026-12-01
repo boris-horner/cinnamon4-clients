@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
+	  <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+	  <LangVersion>latest</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <BaseOutputPath>$(SolutionDir)$(SolutionName)\bin\</BaseOutputPath>
     <UseWindowsForms>true</UseWindowsForms>
@@ -22,7 +22,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>cinnamon.ico</ApplicationIcon>
-    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+	  <!--<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>-->
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Config\**" />

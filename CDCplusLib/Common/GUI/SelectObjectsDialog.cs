@@ -18,6 +18,7 @@ using CDCplusLib.Interfaces;
 using CDCplusLib.DataModel;
 using CDCplusLib.EventData;
 using C4Logic;
+using System.ComponentModel;
 
 namespace CDCplusLib.Common.GUI
 {
@@ -112,6 +113,8 @@ namespace CDCplusLib.Common.GUI
                 else return _rldNodes.Selection;
             }
         }
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public CmnFolder Folder
         {
             get

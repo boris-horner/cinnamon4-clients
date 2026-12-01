@@ -11,7 +11,9 @@
 // WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the 
 // License for the specific language governing permissions and limitations under 
 // the License.
+
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using System.Text.RegularExpressions;
@@ -28,20 +30,79 @@ namespace C4GeneralGui.GuiElements
         public Color _externalInvalidColor;
         public Color _bothInvalidColor;
         public bool? _externalValidation;
-        public string RegularExpression { get { return _regularExpression; } set { _regularExpression = value; GuiActions(); } }   // null: no internal validation
-        public Color ValidColor { get { return _validColor; } set { _validColor = value; GuiActions(); } }
-        public Color ValidReadOnlyColor { get { return _validReadOnlyColor; } set { _validReadOnlyColor = value; GuiActions(); } }
-        public Color InvalidReadOnlyColor { get { return _invalidReadOnlyColor; } set { _invalidReadOnlyColor = value; GuiActions(); } }
-        public Color InternalInvalidColor { get { return _internalInvalidColor; } set { _internalInvalidColor = value; GuiActions(); } }
-        public Color ExternalInvalidColor { get { return _externalInvalidColor; } set { _externalInvalidColor = value; GuiActions(); } }
-        public Color BothInvalidColor { get { return _bothInvalidColor; } set { _bothInvalidColor = value; GuiActions(); } }
-        public bool? ExternalValidation { get { return _externalValidation; } set { _externalValidation = value; GuiActions(); } }   // true: valid, false: invalid, null: no external validation
+
+        // null: no internal validation
+        [DefaultValue(null)]
+        public string RegularExpression
+        {
+            get { return _regularExpression; }
+            set { _regularExpression = value; GuiActions(); }
+        }
+
+        [DefaultValue(typeof(Color), "White")]
+        public Color ValidColor
+        {
+            get { return _validColor; }
+            set { _validColor = value; GuiActions(); }
+        }
+
+        [DefaultValue(typeof(Color), "Control")]
+        public Color ValidReadOnlyColor
+        {
+            get { return _validReadOnlyColor; }
+            set { _validReadOnlyColor = value; GuiActions(); }
+        }
+
+        [DefaultValue(typeof(Color), "LightYellow")]
+        public Color InvalidReadOnlyColor
+        {
+            get { return _invalidReadOnlyColor; }
+            set { _invalidReadOnlyColor = value; GuiActions(); }
+        }
+
+        [DefaultValue(typeof(Color), "Yellow")]
+        public Color InternalInvalidColor
+        {
+            get { return _internalInvalidColor; }
+            set { _internalInvalidColor = value; GuiActions(); }
+        }
+
+        [DefaultValue(typeof(Color), "Orange")]
+        public Color ExternalInvalidColor
+        {
+            get { return _externalInvalidColor; }
+            set { _externalInvalidColor = value; GuiActions(); }
+        }
+
+        [DefaultValue(typeof(Color), "Red")]
+        public Color BothInvalidColor
+        {
+            get { return _bothInvalidColor; }
+            set { _bothInvalidColor = value; GuiActions(); }
+        }
+
+        // true: valid, false: invalid, null: no external validation
+        [Browsable(false)]
+        [DesignerSerializationVisibility(
+            DesignerSerializationVisibility.Hidden)]
+        public bool? ExternalValidation
+        {
+            get { return _externalValidation; }
+            set { _externalValidation = value; GuiActions(); }
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(
+            DesignerSerializationVisibility.Hidden)]
         public bool IsValid { get; private set; }
+
         public ValidatingTextBox() : base()
         {
             InitializeComponent();
 
-            this.TextChanged += new System.EventHandler(this.ValidatingTextBox_TextChanged);
+            this.TextChanged += new System.EventHandler(
+                this.ValidatingTextBox_TextChanged);
+
             RegularExpression = null;
             ValidColor = Color.White;
             ValidReadOnlyColor = SystemColors.Control;
@@ -50,23 +111,39 @@ namespace C4GeneralGui.GuiElements
             ExternalInvalidColor = Color.Orange;
             InternalInvalidColor = Color.Yellow;
             ExternalValidation = null;
+
             GuiActions();
         }
 
         private void GuiActions()
         {
-            bool regexValid = RegularExpression==null || Regex.IsMatch(Text, RegularExpression);
-            bool extValid = ExternalValidation == null || ExternalValidation == true;
+            bool regexValid = RegularExpression == null
+                || Regex.IsMatch(Text, RegularExpression);
+
+            bool extValid = ExternalValidation == null
+                || ExternalValidation == true;
+
             IsValid = regexValid && extValid;
-            if(ReadOnly) BackColor = (regexValid && extValid) ? ValidReadOnlyColor : InvalidReadOnlyColor;
+
+            if (ReadOnly)
+                BackColor = (regexValid && extValid)
+                    ? ValidReadOnlyColor
+                    : InvalidReadOnlyColor;
             else
             {
-                if (regexValid) BackColor = extValid ? ValidColor : ExternalInvalidColor;
-                else BackColor = extValid ? InternalInvalidColor : BothInvalidColor;
+                if (regexValid)
+                    BackColor = extValid
+                        ? ValidColor
+                        : ExternalInvalidColor;
+                else
+                    BackColor = extValid
+                        ? InternalInvalidColor
+                        : BothInvalidColor;
             }
         }
 
-        private void ValidatingTextBox_TextChanged(object sender, EventArgs e)
+        private void ValidatingTextBox_TextChanged(
+            object sender, EventArgs e)
         {
             GuiActions();
         }

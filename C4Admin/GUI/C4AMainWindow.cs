@@ -5,6 +5,7 @@ using CDCplusLib.Common;
 using CDCplusLib.DataModel;
 using CDCplusLib.EventData;
 using CDCplusLib.Interfaces;
+using System.ComponentModel;
 
 namespace C4Admin.GUI
 {
@@ -22,6 +23,8 @@ namespace C4Admin.GUI
             }
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ContextFunctionsContainer ContextFunctions { get; set; }
         public event WindowClosedEventHandler WindowClosed;
         public event SessionWindowRequestEventHandler SessionWindowRequest;
