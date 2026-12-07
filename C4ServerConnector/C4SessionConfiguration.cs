@@ -121,7 +121,7 @@ namespace C4ServerConnector
             }
         }
 
-        private void InitGroups()
+        public void InitGroups()
         {
             Dictionary<long, C4Group> groupsById;
             Dictionary<string, C4Group> groupsByName;
@@ -228,7 +228,7 @@ namespace C4ServerConnector
             }
         }
 
-        private void InitAcls()
+        public void InitAcls()
         {
             Dictionary<long, C4Acl> aclsById;
             Dictionary<string, C4Acl> aclsByName;
@@ -265,7 +265,7 @@ namespace C4ServerConnector
         }
 
 
-        private void InitRelationTypes()
+        public void InitRelationTypes()
         {
             Dictionary<long, C4RelationType> relTypesById;
             Dictionary<string, C4RelationType> relTypesByName;
@@ -302,7 +302,7 @@ namespace C4ServerConnector
                 return _objectTypesById;
             }
         }
-        private void InitObjectTypes()
+        public void InitObjectTypes()
         {
             Dictionary<long, C4ObjectType> objectTypesById;
             Dictionary<string, C4ObjectType> objectTypesByName;
@@ -337,7 +337,7 @@ namespace C4ServerConnector
             }
         }
 
-        private void InitFolderTypes()
+        public void InitFolderTypes()
         {
             Dictionary<long, C4FolderType> folderTypesById;
             Dictionary<string, C4FolderType> folderTypesByName;
@@ -376,7 +376,7 @@ namespace C4ServerConnector
             }
         }
 
-        private void InitMetasetTypes()
+        public void InitMetasetTypes()
         {
             Dictionary<long, C4MetasetType> metasetTypesById;
             Dictionary<string, C4MetasetType> metasetTypesByName;
@@ -419,7 +419,7 @@ namespace C4ServerConnector
                 return _languagesById;
             }
         }
-        private void InitLanguages()
+        public void InitLanguages()
         {
             Dictionary<long, C4Language> languagesById;
             Dictionary<string, C4Language> languagesByName;
@@ -460,7 +460,7 @@ namespace C4ServerConnector
                 return _uiLanguagesByName;
             }
         }
-        private void InitUiLanguages()
+        public void InitUiLanguages()
         {
             Dictionary<long, C4Language> uiLanguagesById;
             Dictionary<string, C4Language> uiLanguagesByName;
@@ -476,7 +476,15 @@ namespace C4ServerConnector
             _uiLanguagesById = uiLanguagesById;
             _uiLanguagesByName = uiLanguagesByName;
         }
+        public void RefreshLanguageConfiguration(XmlDocument localizedLabels)
+        {
+            LocalizedLabels = localizedLabels;
 
+            InitLanguages();
+            InitUiLanguages();
+
+            ResetConfigEntries();
+        }
 
         // *** Formats ***
         public Dictionary<string, C4Format> FormatsByName
@@ -506,7 +514,7 @@ namespace C4ServerConnector
             }
         }
 
-        private void InitFormats()
+        public void InitFormats()
         {
             Dictionary<long, C4Format> formatsById;
             Dictionary<string, C4Format> formatsByName;
